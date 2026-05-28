@@ -10,8 +10,15 @@ import { MapperTab } from "./tabs/MapperTab";
 import { LogsTab } from "./tabs/LogsTab";
 import { MockSkyyflowVault, parseBridgeConfig, type BridgeConfig, type SyncLog } from "./vendor";
 
+function readInitialTab(): Tab {
+  if (typeof window === "undefined") return "dashboard";
+  const param = new URLSearchParams(window.location.search).get("tab");
+  if (param === "simulator" || param === "mapper" || param === "logs") return param;
+  return "dashboard";
+}
+
 function App() {
-  const [activeTab, setActiveTab] = useState<Tab>("dashboard");
+  const [activeTab, setActiveTab] = useState<Tab>(() => readInitialTab());
   const [bridgeConfig, setBridgeConfig] = useState<BridgeConfig>(() => parseBridgeConfig(BRIDGE_CONFIG));
   const [logs, setLogs] = useState<SyncLog[]>([]);
   const [vault, setVault] = useState<MockSkyyflowVault | null>(null);

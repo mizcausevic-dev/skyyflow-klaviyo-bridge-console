@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Play, RefreshCcw } from "lucide-react";
 
 import { JsonBlock } from "../components/JsonBlock";
@@ -26,6 +26,17 @@ export function SimulatorTab({ vault }: SimulatorTabProps) {
   const [isRunning, setIsRunning] = useState(false);
   const [lastLog, setLastLog] = useState<SyncLog | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const autoRanRef = useRef(false);
+
+  useEffect(() => {
+    if (autoRanRef.current) return;
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("run") !== "1") return;
+    autoRanRef.current = true;
+    void runPipeline();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function selectTemplate(key: string) {
     const tmpl = PAYLOAD_TEMPLATES.find((t) => t.key === key);

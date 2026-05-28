@@ -11,6 +11,24 @@ A React + TypeScript companion surface for the `kg-skyyflow-klaviyo-bridge` libr
 
 If you want to see what an AI Procurement Decision Card v0.2 actually does at a Klaviyo ingestion seam, fire a webhook payload through the Simulator and watch the per-field outcomes scroll into the Logs tab.
 
+## Screenshots
+
+### Dashboard
+
+![Dashboard — stat cards, event timeline area chart, protection-mix donut, and the active Decision Card summary panel](./screenshots/01-dashboard.png)
+
+### Simulator (mid-flow, with results)
+
+![Simulator — 3-stage pipeline animation plus Klaviyo-ready payload with tokens and masked fields](./screenshots/02-simulator.png)
+
+### Mapper
+
+![Mapper — bridge config table with per-field protection levels (tokenized / masked / none)](./screenshots/03-mapper.png)
+
+### Logs
+
+![Logs — every SyncLog from this session, click-to-inspect raw payload, Klaviyo payload, and per-field transform table](./screenshots/04-logs.png)
+
 ## Tabs
 
 | Tab | What it does |
